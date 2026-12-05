@@ -1,0 +1,813 @@
+.pot-gm-app, .pot-overlay {
+  --pot-background: #12101a;
+  --pot-surface: #1b1728;
+  --pot-field: #0e0c15;
+  --pot-text: #f3effa;
+  --pot-muted: #9e95b5;
+  --pot-border: rgba(192, 132, 252, 0.25);
+  --pot-primary: #9333ea;
+  --pot-hover: #a855f7;
+  --pot-accent: #c084fc;
+  --pot-yes: #16a34a;
+  --pot-yes-soft: rgba(22, 163, 74, 0.16);
+  --pot-yes-text: #4ade80;
+  --pot-yes-border: #22c55e;
+  --pot-no: #dc2626;
+  --pot-no-soft: rgba(220, 38, 38, 0.16);
+  --pot-no-text: #f87171;
+  --pot-no-border: #ef4444;
+  --pot-font: system-ui, "Segoe UI", sans-serif;
+  color: var(--pot-text);
+  color-scheme: dark;
+  font: 400 14px/1.45 var(--pot-font);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay),
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) * {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(button, input, textarea, select, option, label, h1, h2, h3, h4, p, summary) {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--pot-text);
+  font-family: var(--pot-font);
+  text-shadow: none;
+  transition: none;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(h1, h2, h3, h4, p) {
+  padding: 0;
+  text-transform: none;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(label, p) {
+  line-height: 1.45;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(ul, dl, dd, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(ul) { list-style: none; }
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) [hidden] { display: none !important; }
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(input, textarea, select, option) {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--pot-border);
+  border-radius: 7px;
+  background: var(--pot-field);
+  color: var(--pot-text);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.4;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(input, textarea, select) {
+  padding: 8px 10px;
+  outline: none;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(option) { color-scheme: dark; }
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(textarea) { display: block; resize: vertical; }
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) textarea::placeholder,
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) input::placeholder {
+  color: var(--pot-muted);
+  font-style: normal;
+  opacity: 1;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(select) {
+  display: block;
+  appearance: none;
+  min-height: 36px;
+  padding-right: 30px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--pot-border);
+  border-radius: 7px;
+  background: var(--pot-surface);
+  color: var(--pot-text);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  outline: none;
+  cursor: pointer;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(button:hover:not(:disabled)) {
+  border-color: var(--pot-accent);
+  background: #282035;
+  box-shadow: none;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(button:disabled) {
+  opacity: 0.46;
+  cursor: default;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) :where(button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--pot-accent);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) .pot-primary {
+  border-color: var(--pot-primary);
+  background: var(--pot-primary);
+  color: var(--pot-text);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) .pot-primary:hover:not(:disabled) {
+  border-color: var(--pot-hover);
+  background: var(--pot-hover);
+  color: var(--pot-background);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) .pot-danger {
+  border-color: var(--pot-no-border);
+  background: var(--pot-no-soft);
+  color: var(--pot-no-text);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) .pot-danger:hover:not(:disabled) {
+  border-color: var(--pot-no-border);
+  background: var(--pot-no);
+  color: var(--pot-text);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app .pot-gm-body, .pot-overlay) .pot-icon-button {
+  flex: 0 0 auto;
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  color: var(--pot-accent);
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-portrait {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-radius: 50%;
+  background: var(--pot-field);
+  box-shadow: none;
+  object-fit: cover;
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-name {
+  display: block;
+  color: inherit;
+  font: 650 13px/1.3 var(--pot-font);
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--pot-muted);
+  font: 400 11px/1.4 var(--pot-font);
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-rows {
+  display: grid;
+  gap: 6px;
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid var(--pot-border);
+  border-radius: 8px;
+  background: var(--pot-surface);
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--pot-muted);
+  font: 650 11px/1.25 var(--pot-font);
+  text-align: center;
+  vertical-align: middle;
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-badge[data-tone="yes"] {
+  border-color: var(--pot-yes-border);
+  background: var(--pot-yes-soft);
+  color: var(--pot-yes-text);
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-badge[data-tone="no"] {
+  border-color: var(--pot-no-border);
+  background: var(--pot-no-soft);
+  color: var(--pot-no-text);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) :is(.pot-message, .pot-guesser-line) {
+  color: var(--pot-muted);
+  font-size: 13px;
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-guesser-line strong { color: var(--pot-text); }
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) .pot-phase {
+  color: var(--pot-accent);
+  font: 700 11px/1.35 var(--pot-font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-answer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) .pot-answer-actions .pot-choice {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-choice[data-value="true"] {
+  --pot-choice-fill: var(--pot-yes);
+  --pot-choice-tint: var(--pot-yes-soft);
+  --pot-choice-text: var(--pot-yes-text);
+  --pot-choice-border: var(--pot-yes-border);
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-choice[data-value="false"] {
+  --pot-choice-fill: var(--pot-no);
+  --pot-choice-tint: var(--pot-no-soft);
+  --pot-choice-text: var(--pot-no-text);
+  --pot-choice-border: var(--pot-no-border);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) :is(.pot-answer-actions .pot-choice, .pot-segment .pot-choice[aria-pressed="true"]) {
+  border-color: var(--pot-choice-border);
+  background: var(--pot-choice-tint);
+  color: var(--pot-choice-text);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) .pot-answer-actions .pot-choice:hover:not(:disabled) {
+  border-color: var(--pot-choice-border);
+  background: color-mix(in srgb, var(--pot-choice-fill) 24%, var(--pot-field));
+  color: var(--pot-choice-text);
+}
+
+:is(.pot-gm-app, .pot-overlay) .pot-segment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  width: 106px;
+  padding: 2px;
+  border: 1px solid var(--pot-border);
+  border-radius: 8px;
+  background: var(--pot-field);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) .pot-segment .pot-choice {
+  min-height: 29px;
+  padding: 3px 5px;
+  border-color: transparent;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) .pot-segment .pot-choice[aria-pressed="false"] {
+  background: transparent;
+  color: var(--pot-muted);
+}
+
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) .pot-segment .pot-choice:hover:not(:disabled),
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) .pot-segment .pot-choice[aria-pressed="true"] {
+  border-color: var(--pot-choice-border);
+  background: var(--pot-choice-tint);
+  color: var(--pot-choice-text);
+}
+
+/* Glass themes can replace the frame background and make .window-content transparent. */
+#pedestal-of-trust-gm.pot-gm-app,
+#pedestal-of-trust-gm.pot-gm-app > .window-content {
+  background: var(--pot-background) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+#pedestal-of-trust-gm.pot-gm-app {
+  min-width: min(340px, calc(100vw - 12px));
+  max-width: min(720px, calc(100vw - 12px));
+  max-height: 85vh;
+  border: 1px solid var(--pot-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 38px #0009;
+  color: var(--pot-text);
+  overflow: hidden;
+}
+
+#pedestal-of-trust-gm.pot-gm-app > .window-header {
+  flex: 0 0 auto;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 8px 0 14px;
+  border: 0;
+  border-bottom: 1px solid var(--pot-border);
+  border-radius: 0;
+  background: var(--pot-surface);
+  color: var(--pot-text);
+}
+
+#pedestal-of-trust-gm.pot-gm-app .window-title {
+  margin: 0;
+  padding: 0;
+  color: var(--pot-text);
+  font: 700 13px/1.35 var(--pot-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#pedestal-of-trust-gm.pot-gm-app .window-header button.header-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--pot-muted);
+  font-size: 13px;
+  text-shadow: none;
+  outline: none;
+  cursor: pointer;
+}
+
+#pedestal-of-trust-gm.pot-gm-app .window-header button.header-control:hover {
+  border-color: var(--pot-border);
+  background: var(--pot-field);
+  color: var(--pot-text);
+}
+
+#pedestal-of-trust-gm.pot-gm-app .window-header button.header-control:focus-visible {
+  outline: 2px solid var(--pot-accent);
+  outline-offset: -2px;
+}
+
+#pedestal-of-trust-gm.pot-gm-app > .window-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 0;
+  color: var(--pot-text);
+  scrollbar-color: #604675 var(--pot-background);
+  scrollbar-width: thin;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.pot-gm-app .pot-gm-body, .pot-gm-app .pot-console {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  outline: none;
+}
+
+#pedestal-of-trust-gm.pot-gm-app :is(.pot-setup-guesser, .pot-field) {
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  color: var(--pot-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.pot-gm-app .pot-setup-guesser {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+}
+
+.pot-gm-app .pot-select { position: relative; display: block; width: 100%; }
+
+.pot-gm-app .pot-select::after, .pot-gm-app summary::after {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.pot-gm-app .pot-select::after {
+  position: absolute;
+  top: calc(50% - 5px);
+  right: 12px;
+  color: var(--pot-accent);
+}
+
+.pot-gm-app .pot-chambers { display: grid; gap: 6px; min-inline-size: 0; }
+
+#pedestal-of-trust-gm.pot-gm-app .pot-chambers legend {
+  margin-bottom: 6px;
+  color: var(--pot-muted);
+  font: 650 12px/1.4 var(--pot-font);
+}
+
+.pot-gm-app .pot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+#pedestal-of-trust-gm.pot-gm-app .pot-chip {
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 3px 8px 3px 3px;
+  border-color: var(--pot-border);
+  border-radius: 20px;
+  background: var(--pot-field);
+  color: var(--pot-muted);
+  text-align: left;
+}
+
+.pot-gm-app .pot-chip[aria-pressed="false"] .pot-portrait { opacity: 0.62; }
+
+#pedestal-of-trust-gm.pot-gm-app .pot-chip[aria-pressed="true"] {
+  border-color: var(--pot-accent);
+  background: #251b34;
+  color: var(--pot-text);
+}
+
+#pedestal-of-trust-gm.pot-gm-app .pot-chip:hover { background: #2b203a; }
+
+.pot-gm-app .pot-question-field { display: grid; gap: 6px; }
+
+.pot-gm-app .pot-bank-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+
+#pedestal-of-trust-gm.pot-gm-app .pot-bank-picker .pot-icon-button { width: 36px; height: 36px; }
+
+.pot-gm-app :is(.pot-options, .pot-bank-editor) {
+  border: 1px solid var(--pot-border);
+  border-radius: 8px;
+  background: var(--pot-surface);
+}
+
+#pedestal-of-trust-gm.pot-gm-app summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  color: var(--pot-text);
+  font-size: 12px;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pot-gm-app summary::-webkit-details-marker { display: none; }
+.pot-gm-app summary::after { flex: 0 0 7px; color: var(--pot-accent); margin-right: 2px; margin-top: -3px; }
+.pot-gm-app details[open] > summary::after { transform: rotate(225deg); margin-top: 3px; }
+
+.pot-gm-app :is(.pot-options-fields, .pot-editor-fields) {
+  display: grid;
+  gap: 8px;
+  padding: 5px 9px 9px;
+}
+
+.pot-gm-app .pot-bank-editor { background: var(--pot-background); }
+.pot-gm-app .pot-editor-fields button { justify-self: start; }
+
+#pedestal-of-trust-gm.pot-gm-app .pot-setting {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 25px;
+  color: var(--pot-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#pedestal-of-trust-gm.pot-gm-app .pot-setting input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+}
+
+.pot-gm-app .pot-switch {
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  border: 1px solid var(--pot-border);
+  border-radius: 10px;
+  background: var(--pot-field);
+}
+
+.pot-gm-app .pot-switch::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pot-muted);
+  content: "";
+  transition: transform 140ms ease;
+}
+
+.pot-gm-app input:checked + .pot-switch { border-color: var(--pot-primary); background: var(--pot-primary); }
+.pot-gm-app input:checked + .pot-switch::before { background: var(--pot-text); transform: translateX(14px); }
+.pot-gm-app input:focus-visible + .pot-switch { outline: 2px solid var(--pot-accent); outline-offset: -1px; }
+
+#pedestal-of-trust-gm.pot-gm-app .pot-start {
+  width: 100%;
+  min-height: 41px;
+  font-size: 14px;
+}
+
+.pot-gm-app .pot-console-header { display: grid; gap: 6px; }
+
+.pot-gm-app .pot-console-phase {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pot-gm-app .pot-console-phase .pot-phase {
+  padding: 4px 7px;
+  border: 1px solid var(--pot-border);
+  border-radius: 6px;
+  background: #251935;
+}
+
+#pedestal-of-trust-gm.pot-gm-app :is(.pot-eye, .pot-exclude) { width: 30px; min-height: 30px; }
+
+#pedestal-of-trust-gm.pot-gm-app .pot-eye[aria-pressed="true"] {
+  border-color: var(--pot-accent);
+  background: #2a1c3b;
+}
+
+#pedestal-of-trust-gm.pot-gm-app .pot-live-question {
+  color: var(--pot-text);
+  font: 650 16px/1.4 var(--pot-font);
+  white-space: pre-wrap;
+}
+
+.pot-gm-app .pot-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  max-width: 136px;
+}
+
+#pedestal-of-trust-gm.pot-gm-app .pot-answer-actions .pot-choice { min-height: 38px; }
+#pedestal-of-trust-gm.pot-gm-app .pot-actions .pot-danger { margin-left: auto; }
+
+.pot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 8, 15, 0.76);
+  backdrop-filter: blur(6px);
+}
+
+.pot-overlay .pot-dialog {
+  display: grid;
+  align-content: start;
+  gap: clamp(14px, 3vw, 22px);
+  width: min(640px, 92vw);
+  max-height: 88vh;
+  padding: clamp(14px, 4vw, 26px);
+  border: 1px solid rgba(192, 132, 252, 0.38);
+  border-radius: 14px;
+  background: var(--pot-background);
+  box-shadow: 0 18px 56px #000a, 0 0 26px rgba(147, 51, 234, 0.18);
+  outline: none;
+  scrollbar-color: #604675 var(--pot-background);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.pot-overlay .pot-round-header {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.pot-overlay #pot-round-question {
+  max-width: 100%;
+  color: var(--pot-text);
+  font: 630 clamp(22px, 4vw, 26px)/1.35 var(--pot-font);
+  white-space: pre-wrap;
+  text-wrap: pretty;
+}
+
+.pot-overlay .pot-round-content { display: grid; gap: 14px; }
+.pot-overlay .pot-round-content > .pot-message { text-align: center; }
+
+.pot-overlay .pot-answer-actions {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.pot-overlay .pot-confirm, .pot-overlay .pot-reveal-controls { justify-content: center; }
+.pot-overlay .pot-confirm { display: flex; }
+:is(#pedestal-of-trust-gm.pot-gm-app, .pot-overlay) .pot-confirm button { min-width: min(148px, 100%); min-height: 38px; }
+.pot-overlay .pot-reveal-controls:empty { display: none; }
+
+.pot-overlay .pot-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.pot-overlay .pot-result {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--pot-border);
+  border-radius: 9px;
+  background: var(--pot-surface);
+}
+
+.pot-overlay .pot-result:only-child { justify-self: center; width: min(100%, 250px); }
+.pot-overlay .pot-result .pot-identity { align-items: flex-start; }
+
+.pot-overlay .pot-result-body {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 6px;
+  min-height: 75px;
+}
+
+.pot-overlay .pot-seal {
+  justify-self: center;
+  border-color: var(--pot-border);
+  color: var(--pot-muted);
+}
+
+.pot-overlay .pot-result-values { display: grid; width: 100%; gap: 3px; }
+
+.pot-overlay .pot-result-values > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--pot-field);
+  font-size: 12px;
+}
+
+.pot-overlay .pot-result-values dt { color: var(--pot-muted); }
+.pot-overlay .pot-result-values dd { color: var(--pot-text); font-weight: 700; }
+
+.pot-overlay .pot-result[data-result="yes"] {
+  border-color: var(--pot-yes-border);
+  box-shadow: inset 0 0 20px var(--pot-yes-soft);
+  animation: pot-open-card 300ms ease-out;
+}
+
+.pot-overlay .pot-result[data-result] .pot-result-body { align-content: end; }
+
+.pot-overlay .pot-result[data-result="no"] {
+  border-color: var(--pot-no-border);
+  box-shadow: inset 0 0 20px var(--pot-no-soft);
+  animation: pot-miss-card 330ms ease-out;
+}
+
+.pot-overlay .pot-final {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  justify-self: center;
+  padding: 7px 15px;
+  border: 1px solid var(--pot-border);
+  border-radius: 8px;
+  background: var(--pot-surface);
+  text-align: center;
+}
+
+.pot-overlay .pot-final strong { font-size: 16px; }
+.pot-overlay .pot-final span { color: var(--pot-muted); font-size: 12px; }
+.pot-overlay .pot-final.is-perfect { border-color: var(--pot-accent); box-shadow: 0 0 18px #9333ea52; }
+.pot-overlay .pot-final.is-perfect span { color: var(--pot-accent); }
+
+.pot-overlay .pot-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pot-chat {
+  padding: 8px 10px;
+  border-inline-start: 3px solid #a855f7;
+}
+
+.pot-chat h3 { margin: 0 0 5px; }
+.pot-chat-question { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 650; }
+.pot-chat ul { display: grid; gap: 3px; padding: 0; list-style: none; }
+.pot-chat-result { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1px 5px; overflow-wrap: anywhere; }
+.pot-chat-result > span { font-size: 0.82em; }
+.pot-chat-result.pot-match > strong > span { color: light-dark(#246443, #4ade80); }
+.pot-chat-result.pot-miss > strong > span { color: light-dark(#a3303a, #f87171); }
+.pot-chat-score { margin-bottom: 0; font-size: 1.1em; font-weight: 800; }
+
+@keyframes pot-open-card {
+  from { opacity: 0.72; transform: perspective(450px) rotateY(-12deg); }
+  to { opacity: 1; transform: perspective(450px) rotateY(0); }
+}
+
+@keyframes pot-miss-card {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-3px); }
+  62% { transform: translateX(3px); }
+}
+
+@media (max-width: 310px) {
+  .pot-overlay .pot-results { grid-template-columns: minmax(0, 1fr); }
+  :is(.pot-gm-app, .pot-overlay) .pot-segment { width: 82px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pot-gm-app .pot-switch::before { transition: none; }
+  .pot-overlay .pot-result[data-result] { animation: none; }
+}
+
