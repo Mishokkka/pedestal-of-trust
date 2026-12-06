@@ -113,6 +113,7 @@ export class RoundSocket {
   #draftDirty = false;
   #lastDraftAt = -Infinity;
   #pending = false;
+  #guessesHydrated = false;
   #guesses = {};
 
   get state() { return this.#state; }
@@ -237,9 +238,8 @@ export class RoundSocket {
       this.#clearDraftTimer();
       this.#draftDirty = false;
       this.#lastDraftAt = -Infinity;
-      this.#guesses = next.phase === "pedestal" && next.guesser.id === game.user.id
-        ? {...next.draftGuesses}
-        : {};
+      this.#guessesHydrated = next.phase === "pedestal" && next.guesser.id === game.user.id && Boolean(next.draftGuesses);
+      this.#guesses = this.#guessesHydrated ? {...next.draftGuesses} : {};
     } else if (quiet || (next.phase === "chambers"
       && next.respondents.some(person => person.id === game.user.id && person.answered))) {
       this.#clearPending();
@@ -248,6 +248,11 @@ export class RoundSocket {
     if (!phaseChanged && next.phase === "pedestal" && this.#canSeeDraft(next, game.user.id)
       && !next.draftGuesses && previous.draftGuesses) {
       next = {...next, draftGuesses: previous.draftGuesses};
+    }
+    if (!phaseChanged && !this.#guessesHydrated && quiet && next.phase === "pedestal"
+      && next.guesser.id === game.user.id && next.draftGuesses) {
+      this.#guessesHydrated = true;
+      this.#guesses = {...next.draftGuesses};
     }
     this.#state = next;
     this.#onChange?.(next, previous, {quiet});
@@ -294,6 +299,7 @@ export class RoundSocket {
     const state = this.#state;
     if (state.phase !== "pedestal" || state.guesser.id !== game.user.id || this.#pending
       || typeof answer !== "boolean" || !state.respondents.some(person => person.id === id)) return;
+    this.#guessesHydrated = true;
     this.#guesses = {...this.#guesses, [id]: answer};
     this.#refreshLocal();
     if (!state.options.showLiveHesitation || this.#draftTimer !== null) return;

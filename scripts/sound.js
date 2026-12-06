@@ -47,7 +47,7 @@ async function play(name) {
       if (sound.failed || !sound.loaded) throw new Error("Failed to load sound");
       volume = currentVolume();
       if (!volume || context.state !== "running") return;
-      sound.play({volume, loop: false});
+      await sound.play({volume, loop: false});
       return;
     } catch (error) {
       console.warn(MODULE_ID + " | " + src, error);
