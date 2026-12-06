@@ -1,0 +1,133 @@
+{
+  "PEDESTAL_OF_TRUST": {
+    "Title": "Pedestal of Trust",
+    "Guesser": "On the pedestal",
+    "Yes": "YES",
+    "No": "NO",
+    "Unanswered": "No answer",
+    "Phases": {
+      "idle": "No active round",
+      "chambers": "Chambers",
+      "pedestal": "Pedestal",
+      "reveal": "Reveal"
+    },
+    "Bots": {
+      "Guard": "Test Guard",
+      "Ranger": "Test Ranger",
+      "Mage": "Test Mage"
+    },
+    "Overlay": {
+      "AnswerLocked": "Answer sealed. Waiting for the others…",
+      "SendingAnswer": "Sealing your answer…",
+      "Answered": "Answered ✓",
+      "Thinking": "Thinking…",
+      "Submit": "Confirm",
+      "SendingGuesses": "Sealing your predictions…",
+      "GuesserThinking": "{name} is trying to predict your answers…",
+      "LiveDraft": "Current predictions",
+      "NoPick": "Deciding…",
+      "NoAnswers": "There are no sealed answers in this round."
+    },
+    "Reveal": {
+      "Sealed": "Sealed",
+      "Guessed": "Prediction",
+      "Actual": "Answer",
+      "Predicted": "Predicted",
+      "Answered": "Actual answer",
+      "Match": "Match",
+      "Miss": "Miss",
+      "Announcement": "{name}. {outcome}",
+      "Score": "Matches: {correct} of {total}",
+      "Perfect": "Perfect trust",
+      "Next": "Reveal next",
+      "All": "Reveal all",
+      "Finish": "Finish and close",
+      "CloseAll": "Close for everyone",
+      "HideLocal": "Hide for me",
+      "ShowOverlay": "Show results overlay",
+      "Dismiss": "Close results"
+    },
+    "GM": {
+      "ActiveOnly": "The active GM controls the round.",
+      "PedestalLabel": "Pedestal",
+      "RoundOptions": "Round options",
+      "IncludeAll": "Show everyone, including GMs",
+      "TestBots": "Test with bots",
+      "Respondents": "Chambers",
+      "NoPlayers": "No eligible players",
+      "NoRespondents": "No chamber participants.",
+      "Offline": "Offline",
+      "OfflineName": "{name} · offline",
+      "Question": "Question",
+      "QuestionPlaceholder": "Do you really trust everyone in this room?",
+      "QuestionBank": "Choose from the bank",
+      "AddQuestion": "Add question to the bank",
+      "EditBank": "Edit question bank",
+      "BankHelp": "One question per line.",
+      "SaveBank": "Save question bank",
+      "BankSaved": "Question bank saved.",
+      "InBank": "That question is already in the bank.",
+      "Played": "✓ {question}",
+      "RevealMode": "Reveal mode",
+      "AutoReveal": "Automatic ({seconds} s)",
+      "ManualReveal": "Manual (GM click)",
+      "ShowLiveHesitation": "Show changing predictions to the chambers",
+      "PostToChat": "Post the result to chat",
+      "ShowAnswers": "Peek at answers",
+      "HideAnswers": "Hide answers",
+      "Start": "Start round",
+      "AnswerStored": "Answer sealed",
+      "ExcludeNamed": "Remove from the round: {name}",
+      "Force": "Go to the pedestal",
+      "Abort": "Abort"
+    },
+    "Settings": {
+      "questionBank": {
+        "Name": "Question bank",
+        "Hint": "One question per line. The bank is shared across the world."
+      },
+      "revealDelayMs": {
+        "Name": "Automatic reveal delay (ms)",
+        "Hint": "The pause before the first card and between subsequent cards."
+      },
+      "volume": {
+        "Name": "Sound volume",
+        "Hint": "The module's sound level in this world."
+      },
+      "muteLocal": {
+        "Name": "Mute module sounds for me",
+        "Hint": "Mutes the module's sounds in this browser."
+      },
+      "customSoundRoundStart": {
+        "Name": "Custom round start sound",
+        "Hint": "Leave this empty to use the built-in sound."
+      },
+      "customSoundAnswerLock": {
+        "Name": "Custom answer seal sound",
+        "Hint": "Leave this empty to use the built-in sound."
+      },
+      "customSoundPhaseShift": {
+        "Name": "Custom pedestal phase sound",
+        "Hint": "Leave this empty to use the built-in sound."
+      },
+      "customSoundMatch": {
+        "Name": "Custom match sound",
+        "Hint": "Leave this empty to use the built-in sound."
+      },
+      "customSoundMiss": {
+        "Name": "Custom miss sound",
+        "Hint": "Leave this empty to use the built-in sound."
+      }
+    },
+    "Errors": {
+      "ActiveGM": "Only the active GM can perform this action.",
+      "Connection": "The host is unreachable. Try again after reconnecting.",
+      "Guesser": "Choose a character for the pedestal.",
+      "Respondents": "Choose at least one valid chamber participant besides the guesser.",
+      "Question": "Enter a question for the round.",
+      "Panel": "The Pedestal panel could not open.",
+      "Chat": "The result could not be posted to chat.",
+      "Bank": "The question bank could not be saved."
+    }
+  }
+}
