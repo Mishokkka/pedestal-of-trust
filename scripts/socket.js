@@ -110,6 +110,7 @@ export class RoundSocket {
   #botTimers = new Set();
   #pendingTimer = null;
   #draftTimer = null;
+  #draftDirty = false;
   #lastDraftAt = -Infinity;
   #pending = false;
   #guesses = {};
@@ -234,6 +235,7 @@ export class RoundSocket {
     if (phaseChanged) {
       this.#clearPending();
       this.#clearDraftTimer();
+      this.#draftDirty = false;
       this.#lastDraftAt = -Infinity;
       this.#guesses = next.phase === "pedestal" && next.guesser.id === game.user.id
         ? {...next.draftGuesses}
@@ -249,6 +251,11 @@ export class RoundSocket {
     }
     this.#state = next;
     this.#onChange?.(next, previous, {quiet});
+    if (!phaseChanged && quiet && this.#draftDirty && next.phase === "pedestal"
+      && next.guesser.id === game.user.id && next.options.showLiveHesitation && !this.#pending) {
+      this.#clearDraftTimer();
+      this.#sendDraft();
+    }
   }
 
   #refreshLocal() {
@@ -297,8 +304,13 @@ export class RoundSocket {
 
   #sendDraft() {
     this.#draftTimer = null;
+    const state = this.#state;
+    if (state.phase !== "pedestal" || state.guesser.id !== game.user.id || !state.options.showLiveHesitation) {
+      this.#draftDirty = false;
+      return;
+    }
     this.#lastDraftAt = performance.now();
-    this.#toHost({type: "GUESS_DRAFT", roundId: this.#state.roundId, guesses: {...this.#guesses}});
+    this.#draftDirty = !this.#toHost({type: "GUESS_DRAFT", roundId: state.roundId, guesses: {...this.#guesses}});
   }
 
   #clearDraftTimer() {
@@ -312,6 +324,7 @@ export class RoundSocket {
       || !state.respondents.length
       || !state.respondents.every(person => typeof this.#guesses[person.id] === "boolean")) return;
     this.#clearDraftTimer();
+    this.#draftDirty = false;
     this.#submitAction({type: "GUESS_SUBMIT", roundId: state.roundId, guesses: {...this.#guesses}});
   }
 

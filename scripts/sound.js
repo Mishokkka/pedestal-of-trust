@@ -29,20 +29,32 @@ const SOUNDS = {
   ]
 };
 
-async function play(name) {
-  if (setting("muteLocal")) return;
+function currentVolume() {
+  if (setting("muteLocal")) return 0;
   const volume = Number(setting("volume"));
+  return volume > 0 ? volume : 0;
+}
+
+async function play(name) {
   const context = game.audio?.interface;
-  if (!(volume > 0) || context?.state !== "running") return;
+  let volume = currentVolume();
+  if (!volume || context?.state !== "running") return;
   const src = setting(CUSTOM_SOUND_SETTINGS[name])?.trim();
   if (src) {
     try {
-      await foundry.audio.AudioHelper.play({src, volume, autoplay: true, loop: false}, false);
+      const sound = new foundry.audio.Sound(src, {context});
+      await sound.load();
+      if (sound.failed || !sound.loaded) throw new Error("Failed to load sound");
+      volume = currentVolume();
+      if (!volume || context.state !== "running") return;
+      sound.play({volume, loop: false});
       return;
     } catch (error) {
       console.warn(MODULE_ID + " | " + src, error);
     }
   }
+  volume = currentVolume();
+  if (!volume || context.state !== "running") return;
   try {
     const now = context.currentTime + 0.012;
     for (const [frequency, offset, duration, level, waveform] of SOUNDS[name]) {
